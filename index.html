@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typing Practice — learn touch typing</title>
+  <meta name="description" content="Learn touch typing step by step: 18 lessons from the home row to the numeric keypad, with a live finger guide, stars and progress tracking.">
+  <meta name="theme-color" content="#14161c">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='10' width='56' height='44' rx='10' fill='%23f5b841'/><text x='32' y='44' font-family='monospace' font-weight='700' font-size='30' text-anchor='middle' fill='%2314161c'>P</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/practice.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">
+      <span class="brand-key">P</span>
+      <span class="brand-text">Typing Practice<small>by Balakram Tudu</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#/" data-nav="home">Lessons</a>
+      <a href="#/free" data-nav="free">Free practice</a>
+      <a href="#/guide" data-nav="guide">10-finger guide</a>
+      <a href="#/stats" data-nav="stats">Progress</a>
+      <a href="https://balakram.github.io/typing/">Typing test ↗</a>
+    </nav>
+    <button class="icon-btn" id="themeToggle" title="Change theme" aria-label="Change theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+  </header>
+
+  <main id="app">
+    <!-- ============ HOME: course map ============ -->
+    <section class="view" data-view="home">
+      <div class="hero">
+        <div>
+          <h1>Touch typing, <em>one key at a time</em>.</h1>
+          <p class="lead">18 short lessons take you from F and J to every letter, number and the keypad. A live finger guide shows which finger to use, so your eyes can stay on the screen.</p>
+          <div class="row hero-cta">
+            <a class="btn primary big-inline" id="continueBtn" href="#/lesson/1">Start lesson 1</a>
+            <a class="btn" href="#/guide">How to sit &amp; place your hands</a>
+          </div>
+        </div>
+        <div class="course-meter card">
+          <div class="row between"><span class="muted small">Course progress</span><b id="meterPct">0%</b></div>
+          <div class="progress big"><i id="meterBar"></i></div>
+          <div class="kpis" id="homeKpis"></div>
+        </div>
+      </div>
+      <h2>Letters</h2>
+      <div class="lesson-grid" id="gridLetters"></div>
+      <h2>Capitals, numbers &amp; keypad</h2>
+      <div class="lesson-grid" id="gridMore"></div>
+    </section>
+
+    <!-- ============ LESSON ============ -->
+    <section class="view" data-view="lesson">
+      <div class="lesson-head">
+        <div>
+          <div class="muted small"><a href="#/">Lessons</a> / <span id="lhNum"></span></div>
+          <h1 id="lhTitle"></h1>
+          <p class="muted" id="lhNote"></p>
+        </div>
+        <div class="newkeys" id="lhKeys"></div>
+      </div>
+      <div class="ex-tabs" id="exTabs"></div>
+      <div id="runnerSlot"></div>
+    </section>
+
+    <!-- ============ FREE PRACTICE ============ -->
+    <section class="view" data-view="free">
+      <div class="card free-cfg">
+        <div class="row between">
+          <h2>Free practice</h2>
+          <div class="seg" id="freeSrc">
+            <button data-v="words" class="on">random words</button>
+            <button data-v="custom">my own text</button>
+          </div>
+        </div>
+        <div class="row" id="freeWordOpts">
+          <label class="toggle"><input type="checkbox" id="frCaps"><i></i>Capitals</label>
+          <label class="toggle"><input type="checkbox" id="frPunct"><i></i>Punctuation</label>
+          <label class="toggle"><input type="checkbox" id="frNum"><i></i>Numbers</label>
+          <button class="btn primary" id="frGo">New text</button>
+        </div>
+        <div id="freeCustom" hidden>
+          <textarea id="frText" rows="4" maxlength="5000" placeholder="Paste any text you want to practise — a paragraph from a newspaper, notes, code…"></textarea>
+          <div class="row"><button class="btn primary" id="frUse">Practise this text</button></div>
+        </div>
+      </div>
+      <div id="freeSlot"></div>
+    </section>
+
+    <!-- ============ GUIDE ============ -->
+    <section class="view" data-view="guide">
+      <article class="card guide">
+        <h1>The 10-finger method</h1>
+        <p class="lead">Touch typing means every key has one finger that owns it. Once your fingers know their keys, you stop looking down — and both speed and accuracy go up together.</p>
+
+        <h2>1. Home position</h2>
+        <p>Rest your left fingers on <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> and your right fingers on <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> <kbd>;</kbd>. Both thumbs hover over the space bar. The <kbd>F</kbd> and <kbd>J</kbd> keys have small ridges so you can find this position without looking.</p>
+        <div class="guide-fig"><div class="hands" id="gHands"></div></div>
+
+        <h2>2. Each finger has its own zone</h2>
+        <p>Colours show which finger presses each key. A finger leaves the home row only to press a key in its zone, then returns home straight away.</p>
+        <div class="kbd-wrap tutor-kbd" id="gKeyboard"></div>
+        <div class="legend finger-legend">
+          <span class="fl-5">little fingers</span><span class="fl-4">ring fingers</span><span class="fl-3">middle fingers</span><span class="fl-2">index fingers</span><span class="fl-1">thumbs</span>
+        </div>
+
+        <h2>3. Capital letters</h2>
+        <p>Hold <kbd>Shift</kbd> with the little finger of the <em>opposite</em> hand: for a capital <kbd>A</kbd> (left hand) use the right Shift; for a capital <kbd>J</kbd> use the left Shift.</p>
+
+        <h2>4. Posture</h2>
+        <ul>
+          <li>Sit upright with your feet flat and your screen at eye level.</li>
+          <li>Keep your wrists straight and floating slightly — don't rest them on the desk while typing.</li>
+          <li>Curve your fingers gently; strike keys with the fingertips, lightly.</li>
+          <li>Take a short break every 20–30 minutes.</li>
+        </ul>
+
+        <h2>5. Practise the right way</h2>
+        <ul>
+          <li><b>Accuracy first.</b> Aim for 96%+ accuracy; speed comes on its own.</li>
+          <li><b>Don't look down.</b> If you must check a key, look at the on-screen keyboard instead.</li>
+          <li><b>Keep a steady rhythm</b> rather than bursts of fast and slow keys.</li>
+          <li><b>Short and often</b> beats long and rare — 15 minutes a day is plenty.</li>
+        </ul>
+        <div class="row"><a class="btn primary" href="#/lesson/1">Begin lesson 1</a></div>
+      </article>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="view" data-view="stats">
+      <div class="row between"><h2>Your progress</h2>
+        <div class="row">
+          <button class="btn ghost small" id="stExport">Export</button>
+          <label class="btn ghost small">Import<input type="file" id="stImport" accept=".json" hidden></label>
+          <button class="btn ghost small danger" id="stReset">Reset</button>
+        </div>
+      </div>
+      <div class="kpis wide" id="stKpis"></div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Speed over your sessions</h3>
+          <canvas class="chart" id="stChart"></canvas>
+          <div class="legend"><span class="lg-net">wpm</span><span class="lg-raw">accuracy %</span></div>
+        </div>
+        <div class="card">
+          <h3>Problem keys <span class="muted small">— red = missed most</span></h3>
+          <div class="kbd-wrap" id="stKeyboard"></div>
+          <p class="muted small" id="stWeak"></p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Recent sessions</h3>
+        <div class="table-wrap"><table class="list" id="stTable"></table></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- runner template, moved into lesson / free views -->
+  <template id="runnerTpl">
+    <div class="card runner">
+      <div class="runner-top">
+        <div class="pr-stats tstats" id="tStats"></div>
+        <div class="row small">
+          <label class="toggle"><input type="checkbox" id="optStop"><i></i>Stop on error</label>
+          <label class="toggle"><input type="checkbox" id="optKbd"><i></i>Keyboard</label>
+          <label class="toggle"><input type="checkbox" id="optHands"><i></i>Hands</label>
+          <label class="toggle"><input type="checkbox" id="optSound"><i></i>Sound</label>
+        </div>
+      </div>
+      <div class="progress"><i id="tProg"></i></div>
+      <div class="t-area" id="tArea">
+        <div class="t-text" id="tText"></div>
+        <div class="pr-focus">Click here to continue</div>
+      </div>
+      <input id="tInput" class="sr-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Typing input">
+      <div class="t-finger" id="tFinger"></div>
+      <div class="t-guide">
+        <div class="kbd-wrap tutor-kbd" id="tKeyboard"></div>
+        <div class="hands" id="tHands"></div>
+      </div>
+      <div class="t-foot muted small"><kbd>Esc</kbd> restart this exercise</div>
+      <div class="t-result" id="tResult" hidden></div>
+    </div>
+  </template>
+
+  <footer class="foot">Developed by Balakram Tudu · © <span id="year"></span> Typing Practice · <a href="https://balakram.github.io/typing/">Typing test</a></footer>
+  <dialog id="dlg"><form method="dialog"><p id="dlgMsg"></p><div class="row end"><button class="btn ghost" value="cancel">Cancel</button><button class="btn primary" value="ok" id="dlgOk">OK</button></div></form></dialog>
+  <div class="toast" id="toast"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
