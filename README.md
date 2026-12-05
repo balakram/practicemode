@@ -1,2 +1,0 @@
-# practicmode
-Typing Practic Mode
